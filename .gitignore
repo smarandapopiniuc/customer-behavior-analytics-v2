@@ -1,0 +1,10 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Data files — raw and processed CSVs are not committed (too large)
+data/
+
+# IDE
+.vscode/
