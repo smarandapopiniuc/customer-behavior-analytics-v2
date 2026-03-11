@@ -1,8 +1,6 @@
--- ============================================================
--- vw_conversion_funnel.sql
--- Conversion funnel: Visit → Search → AddToCart → Purchase
--- Used as the base layer for the Power BI funnel visual
--- ============================================================
+/* vw_conversion_funnel.sql
+Conversion funnel: Visit → Search → AddToCart → Purchase
+Used as the base layer for the Power BI funnel visual */
 
 USE SyneriseDW_v2;
 GO
@@ -15,7 +13,7 @@ CREATE VIEW analytics.vw_conversion_funnel AS
 
 WITH funnel_steps AS (
 
-    -- Step 1: Unique clients who visited
+    /* Step 1: Unique clients who visited */
     SELECT
         client_id,
         'Visit'         AS funnel_step,
@@ -25,7 +23,7 @@ WITH funnel_steps AS (
 
     UNION ALL
 
-    -- Step 2: Unique clients who searched
+    /* Step 2: Unique clients who searched */
     SELECT
         client_id,
         'Search'        AS funnel_step,
@@ -35,7 +33,7 @@ WITH funnel_steps AS (
 
     UNION ALL
 
-    -- Step 3: Unique clients who added to cart
+    /* Step 3: Unique clients who added to cart */
     SELECT
         client_id,
         'AddToCart'     AS funnel_step,
@@ -45,10 +43,10 @@ WITH funnel_steps AS (
 
     UNION ALL
 
-    -- Step 4: Unique clients who purchased
+    /* Step 4: Unique clients who purchased */
     SELECT
         client_id,
-        'purchase'      AS funnel_step,
+        'Purchase'      AS funnel_step,
         4               AS step_order
     FROM analytics.fact_purchases
 )

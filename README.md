@@ -101,14 +101,21 @@ RFM (Recency · Frequency · Monetary) features are computed from `product_buy` 
 pip install -r requirements.txt
 
 # Run pipeline in order
-python python/data_preparation.py
+python python/prepare_data.py
 python python/Client_segmentation.py
 '''
 
 > Development and validation were performed on a one-month data slice due to local compute constraints.  
 > The pipeline is designed to scale to the full dataset with no structural changes.
 
+## Live Dashboard
+
+Published on Power BI Service: 
+https://app.powerbi.com/groups/me/reports/42bbe882-5075-45fb-a49a-f8e1d135fb75/9a07c4056e7660e4be91?experience=power-bi
+
+> Dashboard screenshot: see `screenshots/` folder
+
 ## v1 Reference
 
-The original prototype (Power Query → SSIS → Power BI) is preserved in a separate repository.  
+The original prototype (Power Query → SSIS → Power BI) is preserved in a separate repository.
 Live dashboard: [Power BI Report](https://app.powerbi.com/groups/me/reports/d48af6ed-0d2b-4200-80ca-146577431989/1f0e582b36a7a6b47744?experience=power-bi)

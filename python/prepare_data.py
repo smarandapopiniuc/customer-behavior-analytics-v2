@@ -2,25 +2,21 @@ import pandas as pd
 import numpy as np
 import os
 
-# ============================================================
 # CONFIG
-# ============================================================
+
 INPUT_FILE      = r"data\FactEvents.csv"
 OUTPUT_PURCHASES = r"data\fact_purchases.csv"
 OUTPUT_EVENTS    = r"data\fact_events.csv"
 
-# ============================================================
 # LOAD
-# ============================================================
+
 print("Loading FactEvents...")
 df = pd.read_csv(INPUT_FILE, low_memory=False)
 print(f"  Rows loaded: {len(df):,}")
 print(f"  Columns: {list(df.columns)}")
 print(f"  Stage_Clean distinct values: {df['Stage_Clean'].unique()}")
 
-# ============================================================
 # CLEAN
-# ============================================================
 
 # client_id — use the already-cleaned integer column
 df['client_id'] = pd.to_numeric(df['ClientID_Clean'], errors='coerce').astype('Int64')
@@ -45,9 +41,8 @@ df['date_key'] = df['timestamp'].dt.strftime('%Y%m%d').astype('Int64')
 df = df.dropna(subset=['client_id', 'timestamp'])
 print(f"  Rows after cleaning: {len(df):,}")
 
-# ============================================================
 # SPLIT: fact_purchases vs fact_events
-# ============================================================
+
 mask_purchase = df['Stage_Clean'] == 'Purchase'
 
 fact_purchases = df[mask_purchase][['client_id', 'sku_clean', 'date_key', 'timestamp']].copy()
@@ -64,9 +59,8 @@ print(f"\nfact_purchases rows: {len(fact_purchases):,}")
 print(f"fact_events rows:    {len(fact_events):,}")
 print(f"fact_events types:\n{fact_events['event_type'].value_counts()}")
 
-# ============================================================
 # EXPORT
-# ============================================================
+
 os.makedirs('data', exist_ok=True)
 
 fact_purchases.to_csv(OUTPUT_PURCHASES, index=False)

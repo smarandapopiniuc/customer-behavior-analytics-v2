@@ -1,8 +1,6 @@
--- ============================================================
--- 04_dim_date.sql
--- Date dimension — generated once from the event date range
--- Covers the full date range of the loaded data slice
--- ============================================================
+/* 04_dim_date.sql
+Date dimension — generated once from the event date range
+Covers the full date range of the loaded data slice */
 
 USE SyneriseDW_v2;
 GO
@@ -12,10 +10,10 @@ IF OBJECT_ID('analytics.dim_date', 'U') IS NOT NULL
 GO
 
 CREATE TABLE analytics.dim_date (
-    date_key        INT         NOT NULL,   -- YYYYMMDD format
+    date_key        INT         NOT NULL,   
     full_date       DATE        NOT NULL,
-    day_of_week     VARCHAR(10) NOT NULL,   -- Monday, Tuesday...
-    day_number      TINYINT     NOT NULL,   -- 1 = Monday, 7 = Sunday (ISO)
+    day_of_week     VARCHAR(10) NOT NULL,   
+    day_number      TINYINT     NOT NULL,  
     week_number     TINYINT     NOT NULL,
     month           TINYINT     NOT NULL,
     month_name      VARCHAR(10) NOT NULL,
@@ -27,9 +25,7 @@ CREATE TABLE analytics.dim_date (
 );
 GO
 
--- ============================================================
--- Populate dim_date for the data slice (adjust range as needed)
--- ============================================================
+/* Populate dim_date for the data slice */
 
 DECLARE @start DATE = '2022-01-01';
 DECLARE @end   DATE = '2022-12-31';
