@@ -2,9 +2,10 @@
 
 ## Pipeline Summary
 
+'''
 This pipeline transforms raw Synerise behavioral event files into a published Power BI dashboard via a Python segmentation layer and a SQL Server dimensional warehouse.
 
-```
+
 Raw Parquet Files (Synerise)
         │
         │  6 event streams:
@@ -13,12 +14,11 @@ Raw Parquet Files (Synerise)
         │
         ▼
 [ Python — VS Code ]
-  extract.py    → load and validate parquet files
-  transform.py  → clean, engineer RFM features
-  segment.py    → K-means clustering → dim_client output
+  prepare_data.py    → load and validate parquet files
+  client_segmentation.py    → clean, engineer RFM features, K-means clustering → dim_client output
         │
         ▼
-[ SQL Server — SyneriseDW ]
+[ SQL Server — SyneriseDW_v2 ]
   DDL scripts   → create star schema tables
   ETL scripts   → load transformed data
   Views         → analytical layer for Power BI
@@ -27,7 +27,7 @@ Raw Parquet Files (Synerise)
 [ Power BI Service ]
   Semantic model with DAX measures
   Published dashboard — conversion funnel + segmentation
-```
+'''
 
 ## Layer Responsibilities
 

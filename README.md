@@ -111,7 +111,7 @@ python python/Client_segmentation.py
 ## Live Dashboard
 
 Published on Power BI Service: 
-https://app.powerbi.com/groups/me/reports/42bbe882-5075-45fb-a49a-f8e1d135fb75/9a07c4056e7660e4be91?experience=power-bi
+https://app.powerbi.com/groups/me/reports/c69f3ff8-c7c9-4624-9430-affe3ec1c6ea/9a07c4056e7660e4be91?experience=power-bi
 
 > Dashboard screenshot: see `screenshots/` folder
 
